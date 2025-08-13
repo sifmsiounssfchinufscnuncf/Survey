@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>http://doc.google.com/forms/d/1b9LmXwORJ0G6MkMHL3N0WjFLwCw5_ivHhAmz1CbUp4o</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      max-width: 700px;
+    }
+    label {
+      font-size: 18px;
+      margin-top: 25px;
+      display: block;
+    }
+    input, textarea {
+      width: 100%;
+      font-size: 16px;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    textarea {
+      height: 80px;
+      resize: none;
+      font-family: monospace;
+    }
+    #thanksMessage {
+      margin-top: 40px;
+      font-size: 22px;
+      font-weight: bold;
+      display: none;
+    }
+    #closeBtn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Survey</h1>
+  <form id="surveyForm">
+    <label>1. Where are you doing this survey?</label>
+    <input type="text" id="q1" autocomplete="off" spellcheck="false" placeholder="Type your country..." disabled>
+
+    <label>2. What device are you using?</label>
+    <input type="text" id="q2" autocomplete="off" spellcheck="false" placeholder="Type your device..." disabled>
+
+    <label>3. What browser are you using?</label>
+    <input type="text" id="q3" autocomplete="off" spellcheck="false" placeholder="Type your browser..." disabled>
+
+    <label>4. What is your time zone?</label>
+    <input type="text" id="q4" autocomplete="off" spellcheck="false" placeholder="Type your timezone..." disabled>
+
+    <label>5. What is your browser language?</label>
+    <input type="text" id="q5" autocomplete="off" spellcheck="false" placeholder="Type your browser language..." disabled>
+
+    <label>6. What is your screen resolution?</label>
+    <input type="text" id="q6" autocomplete="off" spellcheck="false" placeholder="Type your screen resolution..." disabled>
+
+    <label>7. What is your operating system?</label>
+    <input type="text" id="q7" autocomplete="off" spellcheck="false" placeholder="Type your OS..." disabled>
+
+    <label>8. What is your IP address?</label>
+    <input type="text" id="q8" autocomplete="off" spellcheck="false" placeholder="Type your IP..." disabled>
+
+    <label>9. What is your browser version?</label>
+    <textarea id="q9" autocomplete="off" spellcheck="false" placeholder="Type your browser version..." disabled></textarea>
+  </form>
+
+  <div id="thanksMessage">Thanks for doing the survey!</div>
+  <button id="closeBtn">Close Survey</button>
+
+  <script>
+    // Country names simplified for demo, add full list if needed
+    const countryNames = {
+  "AF": "Afghanistan",
+  "AL": "Albania",
+  "DZ": "Algeria",
+  "AS": "American Samoa",
+  "AD": "Andorra",
+  "AO": "Angola",
+  "AI": "Anguilla",
+  "AQ": "Antarctica",
+  "AG": "Antigua and Barbuda",
+  "AR": "Argentina",
+  "AM": "Armenia",
+  "AW": "Aruba",
+  "AU": "Australia",
+  "AT": "Austria",
+  "AZ": "Azerbaijan",
+  "BS": "Bahamas",
+  "BH": "Bahrain",
+  "BD": "Bangladesh",
+  "BB": "Barbados",
+  "BY": "Belarus",
+  "BE": "Belgium",
+  "BZ": "Belize",
+  "BJ": "Benin",
+  "BM": "Bermuda",
+  "BT": "Bhutan",
+  "BO": "Bolivia",
+  "BA": "Bosnia and Herzegovina",
+  "BW": "Botswana",
+  "BV": "Bouvet Island",
+  "BR": "Brazil",
+  "IO": "British Indian Ocean Territory",
+  "BN": "Brunei Darussalam",
+  "BG": "Bulgaria",
+  "BF": "Burkina Faso",
+  "BI": "Burundi",
+  "KH": "Cambodia",
+  "CM": "Cameroon",
+  "CA": "Canada",
+  "CV": "Cape Verde",
+  "KY": "Cayman Islands",
+  "CF": "Central African Republic",
+  "TD": "Chad",
+  "CL": "Chile",
+  "CN": "China",
+  "CX": "Christmas Island",
+  "CC": "Cocos (Keeling) Islands",
+  "CO": "Colombia",
+  "KM": "Comoros",
+  "CG": "Congo",
+  "CD": "Congo, the Democratic Republic of the",
+  "CK": "Cook Islands",
+  "CR": "Costa Rica",
+  "CI": "Cote d'Ivoire",
+  "HR": "Croatia",
+  "CU": "Cuba",
+  "CY": "Cyprus",
+  "CZ": "Czech Republic",
+  "DK": "Denmark",
+  "DJ": "Djibouti",
+  "DM": "Dominica",
+  "DO": "Dominican Republic",
+  "EC": "Ecuador",
+  "EG": "Egypt",
+  "SV": "El Salvador",
+  "GQ": "Equatorial Guinea",
+  "ER": "Eritrea",
+  "EE": "Estonia",
+  "ET": "Ethiopia",
+  "FK": "Falkland Islands (Malvinas)",
+  "FO": "Faroe Islands",
+  "FJ": "Fiji",
+  "FI": "Finland",
+  "FR": "France",
+  "GF": "French Guiana",
+  "PF": "French Polynesia",
+  "TF": "French Southern Territories",
+  "GA": "Gabon",
+  "GM": "Gambia",
+  "GE": "Georgia",
+  "DE": "Germany",
+  "GH": "Ghana",
+  "GI": "Gibraltar",
+  "GR": "Greece",
+  "GL": "Greenland",
+  "GD": "Grenada",
+  "GP": "Guadeloupe",
+  "GU": "Guam",
+  "GT": "Guatemala",
+  "GG": "Guernsey",
+  "GN": "Guinea",
+  "GW": "Guinea-Bissau",
+  "GY": "Guyana",
+  "HT": "Haiti",
+  "HM": "Heard Island and McDonald Islands",
+  "VA": "Holy See (Vatican City State)",
+  "HN": "Honduras",
+  "HK": "Hong Kong",
+  "HU": "Hungary",
+  "IS": "Iceland",
+  "IN": "India",
+  "ID": "Indonesia",
+  "IR": "Iran, Islamic Republic of",
+  "IQ": "Iraq",
+  "IE": "Ireland",
+  "IM": "Isle of Man",
+  "IL": "Israel",
+  "IT": "Italy",
+  "JM": "Jamaica",
+  "JP": "Japan",
+  "JE": "Jersey",
+  "JO": "Jordan",
+  "KZ": "Kazakhstan",
+  "KE": "Kenya",
+  "KI": "Kiribati",
+  "KP": "Korea, Democratic People's Republic of",
+  "KR": "Korea, Republic of",
+  "KW": "Kuwait",
+  "KG": "Kyrgyzstan",
+  "LA": "Lao People's Democratic Republic",
+  "LV": "Latvia",
+  "LB": "Lebanon",
+  "LS": "Lesotho",
+  "LR": "Liberia",
+  "LY": "Libya",
+  "LI": "Liechtenstein",
+  "LT": "Lithuania",
+  "LU": "Luxembourg",
+  "MO": "Macao",
+  "MK": "Macedonia, the Former Yugoslav Republic of",
+  "MG": "Madagascar",
+  "MW": "Malawi",
+  "MY": "Malaysia",
+  "MV": "Maldives",
+  "ML": "Mali",
+  "MT": "Malta",
+  "MH": "Marshall Islands",
+  "MQ": "Martinique",
+  "MR": "Mauritania",
+  "MU": "Mauritius",
+  "YT": "Mayotte",
+  "MX": "Mexico",
+  "FM": "Micronesia, Federated States of",
+  "MD": "Moldova, Republic of",
+  "MC": "Monaco",
+  "MN": "Mongolia",
+  "ME": "Montenegro",
+  "MS": "Montserrat",
+  "MA": "Morocco",
+  "MZ": "Mozambique",
+  "MM": "Myanmar",
+  "NA": "Namibia",
+  "NR": "Nauru",
+  "NP": "Nepal",
+  "NL": "Netherlands",
+  "NC": "New Caledonia",
+  "NZ": "New Zealand",
+  "NI": "Nicaragua",
+  "NE": "Niger",
+  "NG": "Nigeria",
+  "NU": "Niue",
+  "NF": "Norfolk Island",
+  "MP": "Northern Mariana Islands",
+  "NO": "Norway",
+  "OM": "Oman",
+  "PK": "Pakistan",
+  "PW": "Palau",
+  "PS": "Palestinian Territory, Occupied",
+  "PA": "Panama",
+  "PG": "Papua New Guinea",
+  "PY": "Paraguay",
+  "PE": "Peru",
+  "PH": "Philippines",
+  "PN": "Pitcairn",
+  "PL": "Poland",
+  "PT": "Portugal",
+  "PR": "Puerto Rico",
+  "QA": "Qatar",
+  "RE": "Reunion",
+  "RO": "Romania",
+  "RU": "Russian Federation",
+  "RW": "Rwanda",
+  "BL": "Saint Barthelemy",
+  "SH": "Saint Helena",
+  "KN": "Saint Kitts and Nevis",
+  "LC": "Saint Lucia",
+  "MF": "Saint Martin",
+  "PM": "Saint Pierre and Miquelon",
+  "VC": "Saint Vincent and the Grenadines",
+  "WS": "Samoa",
+  "SM": "San Marino",
+  "ST": "Sao Tome and Principe",
+  "SA": "Saudi Arabia",
+  "SN": "Senegal",
+  "RS": "Serbia",
+  "SC": "Seychelles",
+  "SL": "Sierra Leone",
+  "SG": "Singapore",
+  "SX": "Sint Maarten",
+  "SK": "Slovakia",
+  "SI": "Slovenia",
+  "SB": "Solomon Islands",
+  "SO": "Somalia",
+  "ZA": "South Africa",
+  "GS": "South Georgia and the South Sandwich Islands",
+  "SS": "South Sudan",
+  "ES": "Spain",
+  "LK": "Sri Lanka",
+  "SD": "Sudan",
+  "SR": "Suriname",
+  "SJ": "Svalbard and Jan Mayen",
+  "SZ": "Swaziland",
+  "SE": "Sweden",
+  "CH": "Switzerland",
+  "SY": "Syrian Arab Republic",
+  "TW": "Taiwan",
+  "TJ": "Tajikistan",
+  "TZ": "Tanzania, United Republic of",
+  "TH": "Thailand",
+  "TL": "Timor-Leste",
+  "TG": "Togo",
+  "TK": "Tokelau",
+  "TO": "Tonga",
+  "TT": "Trinidad and Tobago",
+  "TN": "Tunisia",
+  "TR": "Turkey",
+  "TM": "Turkmenistan",
+  "TC": "Turks and Caicos Islands",
+  "TV": "Tuvalu",
+  "UG": "Uganda",
+  "UA": "Ukraine",
+  "AE": "United Arab Emirates",
+  "GB": "United Kingdom",
+  "US": "United States",
+  "UM": "United States Minor Outlying Islands",
+  "UY": "Uruguay",
+  "UZ": "Uzbekistan",
+  "VU": "Vanuatu",
+  "VE": "Venezuela",
+  "VN": "Viet Nam",
+  "VG": "Virgin Islands, British",
+  "VI": "Virgin Islands, U.S.",
+  "WF": "Wallis and Futuna",
+  "EH": "Western Sahara",
+  "YE": "Yemen",
+  "ZM": "Zambia",
+  "ZW": "Zimbabwe"
+};
+
+    function getCountryName(code) {
+      return countryNames[code] || code || "Unknown";
+    }
+
+    function getDevice() {
+      const ua = navigator.userAgent;
+      if (/windows phone/i.test(ua)) return "Windows Phone";
+      if (/android/i.test(ua)) return "Android";
+      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return "iOS Device";
+      if (/Macintosh/.test(ua)) return "Mac";
+      if (/Windows/.test(ua)) return "Windows PC";
+      if (/Linux/.test(ua)) return "Linux PC";
+      return "Unknown Device";
+    }
+
+    function getBrowser() {
+      const ua = navigator.userAgent;
+      if (ua.indexOf("Firefox") > -1) return "Firefox";
+      if (ua.indexOf("Chrome") > -1 && ua.indexOf("Edge") === -1 && ua.indexOf("OPR") === -1) return "Chrome";
+      if (ua.indexOf("Safari") > -1 && ua.indexOf("Chrome") === -1) return "Safari";
+      if (ua.indexOf("Edge") > -1) return "Edge";
+      if (ua.indexOf("OPR") > -1) return "Opera";
+      return "Unknown Browser";
+    }
+
+    function getOS() {
+      const ua = navigator.userAgent;
+      if (/Windows NT 10.0/.test(ua)) return "Windows 10";
+      if (/Windows NT 6.3/.test(ua)) return "Windows 8.1";
+      if (/Windows NT 6.2/.test(ua)) return "Windows 8";
+      if (/Windows NT 6.1/.test(ua)) return "Windows 7";
+      if (/Mac OS X/.test(ua)) return "Mac OS X";
+      if (/Android/.test(ua)) return "Android";
+      if (/iPhone|iPad|iPod/.test(ua)) return "iOS";
+      if (/Linux/.test(ua)) return "Linux";
+      return "Unknown OS";
+    }
+
+    // Autotype function: types text on key press, disables input after done, then enables next input or shows thanks message
+    function autoType(inputEl, text, nextInputEl) {
+      let index = 0;
+      let done = false;
+
+      // Enable first input before typing
+      inputEl.disabled = false;
+
+      return function(e) {
+        if (done) {
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+
+        if (index < text.length) {
+          inputEl.value += text.charAt(index);
+          index++;
+        }
+
+        if (index >= text.length) {
+          done = true;
+          inputEl.disabled = true;
+          if (nextInputEl) {
+            nextInputEl.disabled = false;
+            nextInputEl.focus();
+          } else {
+            // No next input - show thanks message and close button
+            document.getElementById("thanksMessage").style.display = "block";
+            const closeBtn = document.getElementById("closeBtn");
+            closeBtn.style.display = "inline-block";
+            closeBtn.focus();
+          }
+        }
+      };
+    }
+
+    // Close button closes the tab/window
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      window.close();
+    });
+
+    // Answers array will be filled once we get IP info
+    fetch('https://ipinfo.io/json?token=3a92d277f297f7') // Replace YOUR_TOKEN with your token
+      .then(res => res.json())
+      .then(data => {
+        const answers = [
+          getCountryName(data.country),
+          getDevice(),
+          getBrowser(),
+          Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+          navigator.language || "Unknown",
+          `${window.screen.width} x ${window.screen.height}`,
+          getOS(),
+          data.ip || "Unknown",
+          navigator.userAgent || "Unknown"
+        ];
+
+        const inputs = [
+          document.getElementById("q1"),
+          document.getElementById("q2"),
+          document.getElementById("q3"),
+          document.getElementById("q4"),
+          document.getElementById("q5"),
+          document.getElementById("q6"),
+          document.getElementById("q7"),
+          document.getElementById("q8"),
+          document.getElementById("q9")
+        ];
+
+        // Setup autotype listeners chaining through inputs
+        for (let i = 0; i < inputs.length; i++) {
+          const nextInput = (i + 1 < inputs.length) ? inputs[i + 1] : null;
+          inputs[i].addEventListener("keydown", autoType(inputs[i], answers[i], nextInput));
+        }
+
+        // Enable first input for user to start typing
+        inputs[0].disabled = false;
+        inputs[0].focus();
+      })
+      .catch(() => {
+        alert("Could not load location info. Refresh to try again.");
+      });
+  </script>
+</body>
+</html>
